@@ -1,0 +1,14 @@
+{% comment %}
+  Foot of a post: its tags and date on one line. A tag opens /blog/ filtered to that tag (assets/js/blog-tags.js reads the hash).
+{% endcomment %}
+{% assign date = page.last_modified_at | default: page.date %}
+<footer class="post-footer">
+  {% if page.tags[0] or date %}
+  <div class="post-footer__meta">
+    <span class="post-footer__tags" itemprop="keywords">
+      {% for tag in page.tags %}<a href="{{ '/blog/' | relative_url }}#tags={{ tag | url_encode }}" rel="tag">{{ tag | replace: "-", " " }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+    </span>
+    {% if date %}<time class="post-footer__date" datetime="{{ date | date_to_xmlschema }}">{{ date | date: "%B %-d, %Y" }}</time>{% endif %}
+  </div>
+  {% endif %}
+</footer>

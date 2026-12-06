@@ -87,6 +87,57 @@ div.highlighter-rouge, figure.highlight {
 .page__footer-follow li { padding-top: 0; padding-bottom: 0; letter-spacing: 0.06em; }
 .page__footer-copyright { font-size: $type-size-7; }
 
+/* Tag line shared by the post footer and the related cards */
+%tag-kicker {
+  font-size: $type-size-8; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: $primary-color;
+}
+
+/* Post footer (_includes/post-footer.html): tags and date on one line. Floated and cleared like
+   the theme's own blocks around it. */
+.post-footer {
+  float: left; clear: both; width: 100%; margin-top: 2em;
+  a { text-decoration: none; }
+}
+.post-footer__meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3em 1.5em;
+}
+.post-footer__tags {
+  @extend %tag-kicker;
+  a { color: inherit; &:hover { color: $text-color; } }
+}
+.post-footer__date { font-size: $type-size-7; opacity: 0.5; }
+
+/* Related posts (_includes/related-posts.html): two cards under a post. The section takes the
+   article's right padding so the cards line up with the text column. */
+.page__related {
+  width: 100%; margin-top: 1.75em; padding-top: 0; border-top: 0;
+  @include breakpoint($large) { width: calc(100% - #{$right-sidebar-width-narrow}); padding-right: $right-sidebar-width-narrow; }
+  @include breakpoint($x-large) { width: calc(100% - #{$right-sidebar-width}); padding-right: $right-sidebar-width; }
+}
+.page__related-title { margin: 0 0 1em; letter-spacing: 0.08em; opacity: 0.6; }
+.related-cards {
+  display: grid; gap: 1em;
+  @include breakpoint($small) { grid-template-columns: repeat(2, minmax(0, 1fr)); } // 0 minimum: the one-line tag row must not widen its column
+}
+.related-card {
+  display: flex; flex-direction: column; gap: 0.6em; padding: 1.1em 1.2em;
+  border: 1px solid $border-color; border-radius: 8px;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+  &:hover, &:focus-visible {
+    background: rgba($primary-color, 0.07); border-color: $primary-color; transform: translateY(-2px);
+  }
+}
+.related-card__tags {
+  @extend %tag-kicker;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.related-card__title { font-size: $type-size-5; font-weight: 700; line-height: 1.25; }
+.related-card__excerpt {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  font-size: $type-size-6; line-height: 1.5; opacity: 0.7;
+}
+.related-card__meta { margin-top: auto; padding-top: 0.4em; font-size: $type-size-7; opacity: 0.5; } // pinned to the card's bottom edge
+
 /* Center the author name and links under the avatar (110px wide in the desktop sidebar).
    The link list is centered as a block so its icons still line up in a column. */
 @include breakpoint($large) {
