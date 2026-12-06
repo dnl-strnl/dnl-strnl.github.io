@@ -5,7 +5,9 @@ categories: blog
 tags: [generative-ai, computer-vision]
 ---
 
-For about five months in 2023, a small number of people had access to a restricted OpenAI image model that was never released, never named properly, never put behind an API, and never given so much as a blog post by the company that created it. I was one of them. It is still my favorite, and it is already very hard to find any record that it existed.
+For about five months in 2023, a small number of people had access to a restricted OpenAI image model that was never released, never named properly, never put behind an API, and never given so much as a blog post by the company that created it. I was lucky enough to be one of them. It is already very hard to find any record that it existed.
+
+It was called DALL-E 2 Experimental, and it produced some of my favorite aesthetics in the band of styles that I was exploring. Other testers felt the same: to many of us it was the most expressive and powerful model in the DALL-E family that people ever got to use, however briefly. I can only speculate about why. Maybe it was how it was trained, or the point at which training was stopped, or what it was trained on: it was remarkably strong on artist names and styles, perhaps because it came before training sets were trimmed and sanitized over concerns about how that data was used. Whatever the cause, it straddled the line of imperfection, which is also in part what makes human art beautiful.
 
 <figure style="justify-content: center;">
   <img src="/assets/images/dalle2-experimental.png" alt="A dropdown menu with two options: DALL·E 2.0, and DALL·E 2 Experimental, tagged BETA." style="width: 50%; margin-bottom: 0; border-radius: 0; box-shadow: none;">
