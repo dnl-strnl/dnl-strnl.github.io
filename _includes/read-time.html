@@ -1,0 +1,12 @@
+{%- comment -%}
+  Call through include_cached with a url. Content is markdown until its document renders and HTML
+  after, so an uncached count depends on which page asks first.
+{%- endcomment -%}
+{%- assign doc = site.pages | concat: site.documents | where: "url", include.url | first -%}
+{%- assign words_per_minute = doc.words_per_minute | default: site.words_per_minute | default: 200 -%}
+{%- assign minutes = doc.content | markdownify | strip_html | number_of_words | divided_by: words_per_minute -%}
+{%- if minutes == 0 -%}
+  {{- site.data.ui-text[site.locale].less_than | default: "less than" }} 1
+{%- else -%}
+  {{- minutes -}}
+{%- endif -%}

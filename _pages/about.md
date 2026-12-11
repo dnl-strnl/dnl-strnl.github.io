@@ -17,4 +17,4 @@ This site is where I plan on stashing random thoughts, ideas, projects, files an
 
 <img src="/assets/images/3i9li0fb-edit.png" alt="Cartoon Pixel" style="display: block; width: 40%; max-width: 256px; margin: 2em auto 0.75em;">
 
-<p style="text-align: center;"><em>...and in Pokémon-manga style! Conjured with DALL-E 2 experimental.</em></p>
+<p style="text-align: center;"><em>...and in Pokémon-manga style! Conjured with <a href="/blog/dalle-2-experimental/">DALL-E 2 Experimental</a>.</em></p>

@@ -68,9 +68,10 @@
     dom.querySelectorAll('a[href]').forEach(function (a) {
       let u;
       try { u = new URL(a.getAttribute('href'), location.origin + doc.url); } catch (e) { return; }
-      if (!/^https?:$/.test(u.protocol) || LOCAL_HOST.test(u.host) || MEDIA.test(u.pathname)) return;
+      if (!/^https?:$/.test(u.protocol) || MEDIA.test(u.pathname)) return;
 
       const internal = u.host === location.host || u.host === siteHost;
+      if (!internal && LOCAL_HOST.test(u.host)) return;
       if (internal) {
         const other = docByPath.get(u.pathname);
         if (other) { addEdge(doc, other, 'ref', 1); return; }
@@ -111,7 +112,9 @@
     l.vec = new Map();
     l.tf.forEach(function (n, t) {
       const d = df.get(t);
-      if (d < 2 || d > linkList.length / 2) return;
+      // Words no other link has stay in: they match nothing, but they lengthen the vector,
+      // so one shared word can't make two otherwise unrelated links look alike.
+      if (d > linkList.length / 2) return;
       const w = (1 + Math.log(n)) * Math.log(linkList.length / d);
       l.vec.set(t, w);
       norm += w * w;
@@ -123,7 +126,7 @@
     a.vec.forEach(function (w, t) { const v = b.vec.get(t); if (v) dot += w * v; });
     return dot / (a.norm * b.norm);
   }
-  const NEIGHBORS = 3, MIN_SIM = 0.15;
+  const NEIGHBORS = 3, MIN_SIM = 0.1;
   linkList.forEach(function (a) {
     linkList
       .filter(function (b) { return b !== a; })
@@ -223,8 +226,8 @@
       .strength(function (e) { return e.type === 'sim' ? Math.min(1, e.weight * 1.5) : e.type === 'ref' ? 0.1 : 0.35; }))
     .force('charge', d3.forceManyBody().strength(function (n) { return n.type === 'doc' ? -520 : -130; }))
     .force('collide', d3.forceCollide().radius(function (n) { return radius(n) + 4; }))
-    .force('x', d3.forceX(width / 2).strength(0.025))
-    .force('y', d3.forceY(height / 2).strength(0.045))
+    .force('x', d3.forceX(width / 2).strength(0.045))
+    .force('y', d3.forceY(height / 2).strength(0.06))
     .on('tick', function () {
       edge.attr('x1', function (e) { return e.source.x; }).attr('y1', function (e) { return e.source.y; })
         .attr('x2', function (e) { return e.target.x; }).attr('y2', function (e) { return e.target.y; });

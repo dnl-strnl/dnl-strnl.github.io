@@ -27,13 +27,11 @@
   <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
   <div class="related-cards">
     {% for post in picks %}
-    {% assign words_per_minute = post.words_per_minute | default: site.words_per_minute | default: 200 %}
-    {% assign minutes = post.content | strip_html | number_of_words | divided_by: words_per_minute | at_least: 1 %}
     <a class="related-card" href="{{ post.url | relative_url }}">
       <span class="related-card__tags">{{ pick_tags[forloop.index0] }}</span>
       <span class="related-card__title">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" }}</span>
       <span class="related-card__excerpt">{{ post.excerpt | markdownify | strip_html }}</span>
-      <span class="related-card__meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> · {{ minutes }} min read</span>
+      <span class="related-card__meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> · {% include_cached read-time.html url=post.url %} min read</span>
     </a>
     {% endfor %}
   </div>
